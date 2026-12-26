@@ -6,6 +6,8 @@
 // zdjecie     plik z folderu img, najlepiej 800 x 600 px
 // autor       podpis zdjęcia; pomiń przy własnych zdjęciach
 //
+// Wersja ukraińska tych samych pozycji jest w pliku dane-uk.js.
+//
 // UWAGA: poniższe pozycje, opisy i ceny są przykładowe.
 window.ARTOMET = {
   kontakt: { telefon: '+48 605 885 921', email: 'artomet.slupsk@op.pl' },

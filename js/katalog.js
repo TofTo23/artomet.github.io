@@ -1,6 +1,21 @@
 // Lista pozycji z filtrami i popupem. Wspólna dla zakładek Sklep i Szkolenia.
 (() => {
   const { kontakt, kategorie, ...dzialy } = window.ARTOMET;
+  const jezyk = document.documentElement.lang;
+  const { slowa, ...napisy } = {
+    pl: {
+      slowa: { one: 'pozycja', few: 'pozycje', many: 'pozycji', other: 'pozycji' },
+      wszystkie: 'Wszystkie', szczegoly: 'Zobacz szczegóły', foto: 'Fot.', kadr: 'kadrowane',
+      zapytanie: 'Zapytanie', filtry: 'Filtry i sortowanie',
+    },
+    uk: {
+      slowa: { one: 'позиція', few: 'позиції', many: 'позицій', other: 'позиції' },
+      wszystkie: 'Усі', szczegoly: 'Докладніше', foto: 'Фото:', kadr: 'кадровано',
+      zapytanie: 'Запит', filtry: 'Фільтри та сортування',
+    },
+  }[jezyk];
+  const odmiana = new Intl.PluralRules(jezyk);
+  const obrazy = new URL('../img/', document.currentScript.src);
   const katalog = document.querySelector('[data-dzial]');
   const pozycje = dzialy[katalog.dataset.dzial];
 
@@ -14,13 +29,11 @@
   const przyciskFiltrow = katalog.querySelector('.filtry-przycisk');
   const listy = katalog.querySelector('.listy-wyboru');
 
-  const odmiana = new Intl.PluralRules('pl');
-  const slowa = { one: 'pozycja', few: 'pozycje', many: 'pozycji', other: 'pozycji' };
-  const kwota = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' });
+  const kwota = new Intl.NumberFormat(jezyk, { style: 'currency', currency: 'PLN', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0, useGrouping: 'always' });
   const cena = (p) => typeof p.cena === 'string' ? p.cena : kwota.format(p.cena) + (p.jednostka ? ` / ${p.jednostka}` : '');
 
   // Twarda spacja po jednoliterowych słowach, żeby nie zostawały na końcu wiersza.
-  const bezSierot = (t) => t.replace(/(^|\s)([aiouwz]) /gi, '$1$2\u00a0');
+  const bezSierot = (t) => t.replace(/(^|\s)([aiouwzіувзйая]) /gi, '$1$2\u00a0');
 
   let kategoria = '';
 
@@ -30,12 +43,12 @@
     e.append(...dzieci);
     return e;
   }
-  const zdjecie = (p, reszta) => el('img', { src: `../img/${p.zdjecie}`, alt: p.alt, width: 800, height: 600, ...reszta });
+  const zdjecie = (p, reszta) => el('img', { src: new URL(p.zdjecie, obrazy).href, alt: p.alt, width: 800, height: 600, ...reszta });
   const meta = (p) => el('p', { class: 'meta' },
     el('span', { class: 'kategoria' }, kategorie[p.kategoria]), el('span', {}, p.cecha));
 
   function karta(p) {
-    const szczegoly = el('button', { type: 'button', class: 'przycisk', 'aria-haspopup': 'dialog', 'aria-label': `Zobacz szczegóły: ${p.tytul}` }, 'Zobacz szczegóły');
+    const szczegoly = el('button', { type: 'button', class: 'przycisk', 'aria-haspopup': 'dialog', 'aria-label': `${napisy.szczegoly}: ${p.tytul}` }, napisy.szczegoly);
     szczegoly.addEventListener('click', () => pokaz(p));
     return el('article', { class: 'pozycja' },
       zdjecie(p, { loading: 'lazy' }), meta(p), el('h2', {}, bezSierot(p.tytul)),
@@ -45,8 +58,8 @@
   function pokaz(p) {
     const grafika = el('div', {}, zdjecie(p));
     if (p.autor) {
-      grafika.append(el('p', { class: 'autor' }, 'Fot. ',
-        el('a', { href: p.autor.zrodlo }, p.autor.nazwa), `, ${p.autor.licencja}, kadrowane`));
+      grafika.append(el('p', { class: 'autor' }, `${napisy.foto} `,
+        el('a', { href: p.autor.zrodlo }, p.autor.nazwa), `, ${p.autor.licencja}, ${napisy.kadr}`));
     }
     okno.querySelector('.okno').replaceChildren(grafika, el('div', {},
       meta(p),
@@ -56,7 +69,7 @@
       el('ul', { class: 'lista' }, ...p.punkty.map((t) => el('li', {}, t)))));
     okno.querySelector('.przyciski').replaceChildren(
       el('a', { class: 'przycisk', href: `tel:${kontakt.telefon.replaceAll(' ', '')}` }, kontakt.telefon),
-      el('a', { class: 'przycisk', href: `mailto:${kontakt.email}?subject=${encodeURIComponent(`Zapytanie: ${p.tytul}`)}` }, kontakt.email));
+      el('a', { class: 'przycisk', href: `mailto:${kontakt.email}?subject=${encodeURIComponent(`${napisy.zapytanie}: ${p.tytul}`)}` }, kontakt.email));
     okno.showModal();
     okno.querySelector('.okno').scrollTop = 0;
     if (!history.state?.okno) history.pushState({ okno: true }, '');
@@ -90,11 +103,11 @@
     brak.hidden = wynik.length > 0;
     wyczysc.hidden = !(kategoria || cecha || zakres);
     const wlaczone = [cecha, zakres, kolejnosc].filter(Boolean).length;
-    przyciskFiltrow.textContent = `Filtry i sortowanie${wlaczone ? ` (${wlaczone})` : ''}`;
+    przyciskFiltrow.textContent = `${napisy.filtry}${wlaczone ? ` (${wlaczone})` : ''}`;
     for (const w of wybory.children) w.setAttribute('aria-pressed', w.value === kategoria);
   }
 
-  for (const [klucz, nazwa] of [['', 'Wszystkie'], ...Object.entries(kategorie)]) {
+  for (const [klucz, nazwa] of [['', napisy.wszystkie], ...Object.entries(kategorie)]) {
     const w = el('button', { type: 'button', class: 'wybor', value: klucz }, nazwa);
     w.addEventListener('click', () => { kategoria = klucz; odswiez(); });
     wybory.append(w);

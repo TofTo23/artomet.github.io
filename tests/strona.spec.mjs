@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { STRONY, MENU, TELEFON, EMAIL, roznokolorowePrzyciski } from './wspolne.mjs';
+import { STRONY, STRONY_UK, MENU, MENU_UK, TELEFON, EMAIL, roznokolorowePrzyciski } from './wspolne.mjs';
 
 const PALETA = ['12,14,136', '0,0,0', '125,132,145', '255,255,255', '10,129,209'];
 
-for (const adres of [...STRONY, 'nie-ma-takiej-strony/']) {
+for (const adres of [...STRONY, ...STRONY_UK, 'nie-ma-takiej-strony/']) {
   test.describe(`/${adres}`, () => {
     test('wczytuje się bez błędów i brakujących plików', async ({ page }) => {
       const problemy = [];
@@ -21,7 +21,7 @@ for (const adres of [...STRONY, 'nie-ma-takiej-strony/']) {
 
     test('ma wszystkie zakładki w menu', async ({ page }) => {
       await page.goto(adres);
-      await expect(page.locator('#menu a')).toHaveText(MENU);
+      await expect(page.locator('#menu a')).toHaveText(adres.startsWith('uk/') ? MENU_UK : MENU);
     });
 
     test('używa wyłącznie kolorów z palety', async ({ page }) => {
@@ -223,7 +223,7 @@ test('góra strony głównej ma jasne tło i nie ma przycisków', async ({ page 
   await page.goto('');
   const gora = page.locator('.start');
   await expect(gora).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(gora.locator('h1')).toHaveCSS('color', 'rgb(12, 14, 136)');
   await expect(gora.locator('p')).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(gora.locator('a, button')).toHaveCount(0);
