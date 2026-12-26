@@ -49,7 +49,7 @@ test('po potwierdzeniu w Sklepie popup produktu działa normalnie', async ({ pag
   await page.goto('sklep/');
   await potwierdz(page).click();
   await page.locator('.pozycja').first().getByRole('button').click();
-  await expect(page.getByRole('dialog', { name: 'Unit stomatologiczny z fotelem' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'TEST Unit stomatologiczny z fotelem' })).toBeVisible();
 });
 
 test('okno mieści się na ekranie, ma jednakowe przyciski i przechodzi audyt dostępności', async ({ page, isMobile }) => {

@@ -18,7 +18,7 @@ window.ARTOMET = {
 
   sklep: [
     {
-      tytul: 'Unit stomatologiczny z fotelem',
+      tytul: 'TEST Unit stomatologiczny z fotelem',
       kategoria: 'stomatologia',
       cecha: 'Używany, po przeglądzie',
       cena: 24900,
@@ -30,7 +30,7 @@ window.ARTOMET = {
       autor: { nazwa: 'Daniel Frank', licencja: 'CC0', zrodlo: 'https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg' },
     },
     {
-      tytul: 'Zestaw do elektroterapii pleców',
+      tytul: 'TEST Zestaw do elektroterapii pleców',
       kategoria: 'fizjoterapia',
       cecha: 'Nowy',
       cena: 8900,
@@ -42,7 +42,7 @@ window.ARTOMET = {
       autor: { nazwa: 'Wisser68', licencja: 'CC BY-SA 3.0', zrodlo: 'https://commons.wikimedia.org/wiki/File:StimaWELL_Electrotherapy_device.jpg' },
     },
     {
-      tytul: 'Defibrylator AED z szafką ścienną',
+      tytul: 'TEST Defibrylator AED z szafką ścienną',
       kategoria: 'ratownictwo',
       cecha: 'Nowy',
       cena: 5490,
@@ -57,7 +57,7 @@ window.ARTOMET = {
 
   szkolenia: [
     {
-      tytul: 'Pierwsza pomoc i obsługa AED',
+      tytul: 'TEST Pierwsza pomoc i obsługa AED',
       kategoria: 'ratownictwo',
       cecha: 'U klienta',
       cena: 290,
@@ -70,7 +70,7 @@ window.ARTOMET = {
       autor: { nazwa: 'Minja Klarić', licencja: 'CC BY-SA 4.0', zrodlo: 'https://commons.wikimedia.org/wiki/File:Laerdal_Little_Family_QCPR_training_manikins_in_carrying_bag,_Bosnia_and_Herzegovina_(2026)-bs.jpg' },
     },
     {
-      tytul: 'Sterylizacja narzędzi w gabinecie',
+      tytul: 'TEST Sterylizacja narzędzi w gabinecie',
       kategoria: 'stomatologia',
       cecha: 'U klienta',
       cena: 450,
@@ -83,7 +83,7 @@ window.ARTOMET = {
       autor: { nazwa: 'Neva79', licencja: 'CC0', zrodlo: 'https://commons.wikimedia.org/wiki/File:Dentist_tool_-_dental_equipment_01.jpg' },
     },
     {
-      tytul: 'Bezpieczna praca z aparatem do elektroterapii',
+      tytul: 'TEST Bezpieczna praca z aparatem do elektroterapii',
       kategoria: 'fizjoterapia',
       cecha: 'Online',
       cena: 390,
