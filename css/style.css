@@ -34,7 +34,8 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { color: var(--granat); line-height: 1.2; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
 h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); letter-spacing: -0.01em; }
-h3 { font-size: 1.25rem; }
+h3 { font-size: 1.25rem; color: var(--blekit); }
+h3 a { color: inherit; }
 p { max-width: 65ch; text-wrap: pretty; }
 
 a { color: var(--granat); text-underline-offset: 0.2em; }
@@ -110,21 +111,13 @@ html:not(.js) .menu-przycisk { display: none; }
   #menu a { min-height: 2.75rem; border: 0; }
 }
 
-/* Granatowy pas z tytułem strony */
-.pas { background: var(--granat); color: var(--biel); }
-.pas h1 { color: var(--biel); }
+/* Tytuł strony, oddzielony od treści cienką linią */
+.pas { border-bottom: 1px solid var(--szary); }
 .pas .ramka { padding-block: clamp(2rem, 5vw, 4rem); }
 .pas p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
-.pas :focus-visible { outline-color: var(--biel); }
 .pas .przyciski { margin-top: 2rem; }
-.pas .przycisk { border-color: var(--biel); background: var(--biel); color: var(--granat); }
-.pas .przycisk:active { background: var(--blekit); color: var(--biel); }
-@media (hover: hover) {
-  .pas .przycisk:hover { background: var(--blekit); color: var(--biel); }
-}
 
-.start { background: var(--biel); color: var(--czern); }
-.start h1 { color: var(--granat); }
+.start { border: 0; }
 .start img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 @media (min-width: 64rem) {
   .start {
@@ -222,12 +215,11 @@ dialog::backdrop { background: var(--czern); opacity: 0.7; }
 .blad { margin-top: 0.375rem; color: var(--granat); font-weight: 700; }
 
 /* Stopka */
-.stopka { background: var(--czern); color: var(--biel); }
+.stopka { border-top: 1px solid var(--szary); }
 .stopka .ramka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 3rem; padding-block: 2rem; }
-.stopka strong { font-size: 1.25rem; }
+.stopka strong { color: var(--granat); font-size: 1.25rem; }
 .stopka address { display: flex; flex-wrap: wrap; column-gap: 2rem; font-style: normal; }
-.stopka a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--biel); }
-.stopka :focus-visible { outline-color: var(--biel); }
+.stopka a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
 /* Telefon */
 @media (max-width: 47.99rem) {
