@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szkolenia dla personelu medycznego | Artomet</title>
+  <meta name="description" content="Szkolenia z obsługi AED, sterylizacji narzędzi i bezpiecznej pracy z aparaturą dla personelu placówek.">
+  <meta name="theme-color" content="#0C0E88">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="../js/menu.js" defer></script>
+  <script src="../js/dane.js" defer></script>
+  <script src="../js/katalog.js" defer></script>
+</head>
+<body>
+  <a class="skok" href="#tresc">Przejdź do treści</a>
+
+  <header class="naglowek">
+    <div class="ramka">
+      <a class="logo" href="../"><img src="../logo_name.svg" alt="Artomet, strona główna" width="1195" height="795"></a>
+      <button type="button" class="przycisk jasny menu-przycisk" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Menu główne">
+        <a href="../o-firmie/">O firmie</a>
+        <a href="../oferta/">Oferta</a>
+        <a href="../sklep/">Sklep</a>
+        <a href="../szkolenia/" aria-current="page">Szkolenia</a>
+        <a href="../wspolpraca/">Współpraca</a>
+        <a href="../kontakt/">Kontakt</a>
+      </nav>
+      <a class="przycisk" href="tel:+48605885921"><span class="waski">Zadzwoń</span><span class="szeroki">+48 605 885 921</span></a>
+    </div>
+  </header>
+
+  <main id="tresc" tabindex="-1">
+    <div class="pas">
+      <div class="ramka">
+        <h1>Szkolenia</h1>
+        <p>Zajęcia dla personelu gabinetów, przychodni i&nbsp;instytucji. Terminy i&nbsp;wielkość grupy ustalamy telefonicznie lub mailowo.</p>
+      </div>
+    </div>
+    <div class="ramka katalog" data-dzial="szkolenia">
+      <form class="filtry" aria-label="Filtry">
+        <fieldset>
+          <legend>Kategoria</legend>
+          <div class="wybory"></div>
+        </fieldset>
+        <div class="listy-wyboru">
+          <div class="pole">
+            <label for="cecha">Forma</label>
+            <select id="cecha" name="cecha">
+              <option value="">Dowolna</option>
+              <option value="U klienta">U&nbsp;klienta</option>
+              <option value="Online">Online</option>
+            </select>
+          </div>
+          <div class="pole">
+            <label for="zakres">Cena</label>
+            <select id="zakres" name="zakres">
+              <option value="">Dowolna</option>
+              <option value="0-300">Do 300 zł</option>
+              <option value="300-400">300–400 zł</option>
+              <option value="400-">Od 400 zł</option>
+            </select>
+          </div>
+          <div class="pole">
+            <label for="kolejnosc">Sortowanie</label>
+            <select id="kolejnosc" name="kolejnosc">
+              <option value="">Domyślne</option>
+              <option value="rosnaco">Cena rosnąco</option>
+              <option value="malejaco">Cena malejąco</option>
+            </select>
+          </div>
+        </div>
+      </form>
+
+      <div class="wyniki">
+        <p role="status"></p>
+        <button type="button" class="wybor wyczysc" hidden>Wyczyść filtry</button>
+      </div>
+      <div class="siatka"></div>
+      <p class="brak" hidden>Brak pozycji dla wybranych filtrów. Zmień filtry albo zadzwoń, a&nbsp;sprawdzimy, co możemy zaproponować.</p>
+      <noscript><p>Lista wymaga włączonej obsługi JavaScript. Zapytaj o&nbsp;ofertę telefonicznie: <a href="tel:+48605885921">+48 605 885 921</a>.</p></noscript>
+    </div>
+
+    <dialog aria-labelledby="okno-tytul">
+      <div class="okno-pasek"><button type="button" class="wybor zamknij">Zamknij</button></div>
+      <div class="okno"></div>
+    </dialog>
+  </main>
+
+  <footer class="stopka">
+    <div class="ramka">
+      <div>
+        <strong>Artomet</strong>
+        <p>Serwis urządzeń medycznych i AED na Pomorzu</p>
+      </div>
+      <div class="linki">
+        <a href="tel:+48605885921">+48 605 885 921</a>
+        <a href="mailto:artomet.slupsk@op.pl">artomet.slupsk@op.pl</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
