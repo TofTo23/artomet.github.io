@@ -85,6 +85,12 @@ button { cursor: pointer; }
 .naglowek .ramka { display: flex; align-items: center; }
 .logo { display: flex; align-items: center; height: var(--naglowek); margin-right: auto; }
 .logo img { width: 5.25rem; }
+/* Trzy kreski; pole dotyku jest szersze od znaku, a znak kończy się na marginesie strony. */
+.menu-przycisk {
+  display: grid; place-items: center; width: 3rem; height: 3rem; margin-right: -0.5rem; padding: 0;
+  border: 0; border-radius: 6px; background: var(--biel); color: var(--blekit); transition: color 0.15s;
+}
+.menu-przycisk:active { color: var(--granat); }
 #menu {
   position: absolute; top: 100%; left: 0; right: 0;
   max-height: calc(100vh - var(--naglowek)); max-height: calc(100dvh - var(--naglowek)); overflow-y: auto;
@@ -117,6 +123,8 @@ html:not(.js) .menu-przycisk { display: none; }
   .pas .przycisk:hover { background: var(--blekit); color: var(--biel); }
 }
 
+.start { background: var(--biel); color: var(--czern); }
+.start h1 { color: var(--granat); }
 .start img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 @media (min-width: 64rem) {
   .start {

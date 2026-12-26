@@ -134,3 +134,12 @@ for (const adres of ['sklep/', 'szkolenia/']) {
     });
   });
 }
+
+test('przycisk menu to trzy niebieskie kreski na białym tle, bez napisu', async ({ page }) => {
+  await page.goto('');
+  const przycisk = page.getByRole('button', { name: 'Menu' });
+  await expect(przycisk).toHaveText('');
+  await expect(przycisk.locator('svg')).toBeVisible();
+  await expect(przycisk).toHaveCSS('color', 'rgb(10, 129, 209)');
+  await expect(przycisk).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});

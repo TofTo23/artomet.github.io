@@ -204,3 +204,12 @@ test('strona główna nie ma sekcji „Porozmawiajmy o Twoim urządzeniu”', as
   await expect(page.getByText('Porozmawiajmy')).toHaveCount(0);
   await expect(page.getByText('Podaj model urządzenia')).toHaveCount(0);
 });
+
+test('góra strony głównej ma jasne tło i nie ma przycisków', async ({ page }) => {
+  await page.goto('');
+  const gora = page.locator('.start');
+  await expect(gora).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(gora.locator('h1')).toHaveCSS('color', 'rgb(12, 14, 136)');
+  await expect(gora.locator('p')).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(gora.locator('a, button')).toHaveCount(0);
+});
