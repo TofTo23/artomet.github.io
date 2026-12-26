@@ -37,25 +37,16 @@
     <div class="pas">
       <div class="ramka">
         <h1>Kontakt</h1>
-        <p>Masz pytania? Skontaktuj się z&nbsp;nami, chętnie odpowiemy.</p>
       </div>
     </div>
     <div class="ramka">
-      <section class="sekcja">
-        <h2>Porozmawiajmy</h2>
+      <div class="sekcja">
+        <address class="dane">
+          <a href="tel:+48605885921">+48 605 885 921</a><br>
+          <a href="mailto:artomet.slupsk@op.pl">artomet.slupsk@op.pl</a>
+        </address>
         <div class="tresc">
-          <p>Możesz skontaktować się z&nbsp;nami telefonicznie, mailowo lub za pomocą formularza.</p>
-          <address class="dane">
-            mgr inż. Artur Toczyński<br>
-            <a href="tel:+48605885921">+48 605 885 921</a><br>
-            <a href="mailto:artomet.slupsk@op.pl">artomet.slupsk@op.pl</a>
-          </address>
-        </div>
-      </section>
-      <section class="sekcja">
-        <h2>Napisz wiadomość</h2>
-        <div class="tresc">
-          <form class="formularz" novalidate>
+          <form class="formularz" aria-label="Formularz kontaktowy" novalidate>
             <div class="pole">
               <label for="imie">Imię</label>
               <input id="imie" name="imie" type="text" autocomplete="given-name" required aria-describedby="imie-blad">
@@ -71,12 +62,11 @@
               <textarea id="wiadomosc" name="wiadomosc" rows="5" required aria-describedby="wiadomosc-blad"></textarea>
               <p class="blad" id="wiadomosc-blad" hidden>Napisz, w&nbsp;czym możemy pomóc.</p>
             </div>
-            <p>Przycisk otworzy Twój program pocztowy z&nbsp;gotową wiadomością do wysłania.</p>
-            <button type="submit" class="przycisk">Przygotuj wiadomość</button>
+            <button type="submit" class="przycisk">Wyślij wiadomość</button>
             <p role="status"></p>
           </form>
         </div>
-      </section>
+      </div>
     </div>
   </main>
 

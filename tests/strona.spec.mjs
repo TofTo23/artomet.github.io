@@ -176,7 +176,7 @@ test('kontakt podaje telefon i e-mail jako działające linki', async ({ page })
 
 test('formularz wskazuje brakujące pola, a wypełniony przygotowuje wiadomość', async ({ page }) => {
   await page.goto('kontakt/');
-  const wyslij = page.getByRole('button', { name: 'Przygotuj wiadomość' });
+  const wyslij = page.getByRole('button', { name: 'Wyślij wiadomość' });
   await wyslij.click();
   await expect(page.getByLabel('Imię')).toBeFocused();
   await expect(page.getByText('Podaj imię.')).toBeVisible();
@@ -199,6 +199,19 @@ test('formularz wskazuje brakujące pola, a wypełniony przygotowuje wiadomość
   expect(url.searchParams.get('body')).toContain('anna@example.com');
 });
 
+test('kontakt zawiera tylko telefon, e-mail i formularz', async ({ page }) => {
+  await page.goto('kontakt/');
+  await expect(page.locator('main h2')).toHaveCount(0);
+  await expect(page.locator('main p:visible')).toHaveCount(0);
+  await expect(page.locator('main a')).toHaveCount(2);
+  await expect(page.locator('main form')).toHaveCount(1);
+});
+
+test('współpraca nie ma sekcji „Od zgłoszenia do realizacji”', async ({ page }) => {
+  await page.goto('wspolpraca/');
+  await expect(page.getByText('Od zgłoszenia do realizacji')).toHaveCount(0);
+});
+
 test('strona główna nie ma sekcji „Porozmawiajmy o Twoim urządzeniu”', async ({ page }) => {
   await page.goto('');
   await expect(page.getByText('Porozmawiajmy')).toHaveCount(0);
@@ -208,7 +221,8 @@ test('strona główna nie ma sekcji „Porozmawiajmy o Twoim urządzeniu”', as
 test('góra strony głównej ma jasne tło i nie ma przycisków', async ({ page }) => {
   await page.goto('');
   const gora = page.locator('.start');
-  await expect(gora).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(gora).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(gora.locator('h1')).toHaveCSS('color', 'rgb(12, 14, 136)');
   await expect(gora.locator('p')).toHaveCSS('color', 'rgb(0, 0, 0)');
   await expect(gora.locator('a, button')).toHaveCount(0);
