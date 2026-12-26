@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { TELEFON, EMAIL } from './wspolne.mjs';
+import { TELEFON, EMAIL, roznokolorowePrzyciski } from './wspolne.mjs';
 
 const ZAKLADKI = [
   { adres: 'sklep/', filtr: 'Stan', wartosc: 'Używany, po przeglądzie', zostaje: 1 },
@@ -10,7 +10,11 @@ const cenaJakoLiczba = (t) => Number(t.replace(/[^\d]/g, ''));
 
 for (const { adres, filtr, wartosc, zostaje } of ZAKLADKI) {
   test.describe(`/${adres}`, () => {
-    test.beforeEach(async ({ page }) => { await page.goto(adres); });
+    test.beforeEach(async ({ page, isMobile }) => {
+      await page.goto(adres);
+      // Na telefonie dodatkowe filtry są zwinięte.
+      if (isMobile) await page.getByRole('button', { name: 'Filtry i sortowanie' }).click();
+    });
 
     test('pokazuje 3 pozycje ze zdjęciem, tytułem i ceną', async ({ page }) => {
       const pozycje = page.locator('.pozycja');
@@ -24,6 +28,15 @@ for (const { adres, filtr, wartosc, zostaje } of ZAKLADKI) {
         await expect(p.locator('.cena')).toHaveText(/\d.*zł/);
       }
       await expect(page.getByRole('status')).toHaveText('3 pozycje');
+    });
+
+    test('wybranie kategorii nie przesuwa przycisków', async ({ page }) => {
+      const uklad = () => page.locator('.wybory button').evaluateAll((p) => p.map((e) => [e.offsetLeft, e.offsetTop, e.offsetWidth]));
+      const przed = await uklad();
+      for (const p of await page.locator('.wybory button').all()) {
+        await p.click();
+        expect(await uklad()).toEqual(przed);
+      }
     });
 
     test('filtruje po kategorii', async ({ page }) => {
@@ -94,6 +107,7 @@ for (const { adres, filtr, wartosc, zostaje } of ZAKLADKI) {
         const okno = page.getByRole('dialog', { name: tytul });
         await expect(okno).toBeVisible();
         await expect(okno.locator('.cena')).toHaveText(cena);
+        expect(await roznokolorowePrzyciski(page)).toEqual([]);
         expect((await okno.locator('.opis').textContent()).length).toBeGreaterThan(skrot.length);
         await expect(okno.locator(`a[href="${TELEFON}"]`)).toContainText('605 885 921');
         const mail = okno.locator(`a[href^="mailto:${EMAIL}"]`);
@@ -106,7 +120,7 @@ for (const { adres, filtr, wartosc, zostaje } of ZAKLADKI) {
       }
     });
 
-    test('popup zamyka się klawiszem Escape i kliknięciem w tło', async ({ page }) => {
+    test('popup zamyka się klawiszem Escape i kliknięciem w tło', async ({ page, isMobile }) => {
       const okno = page.getByRole('dialog');
       const otworz = page.locator('.pozycja').first().getByRole('button');
       await otworz.click();
@@ -114,6 +128,7 @@ for (const { adres, filtr, wartosc, zostaje } of ZAKLADKI) {
       await page.keyboard.press('Escape');
       await expect(okno).toBeHidden();
 
+      if (isMobile) return; // na telefonie popup zajmuje cały ekran, nie ma tła
       await otworz.click();
       await okno.locator('h2').click();
       await expect(okno).toBeVisible();

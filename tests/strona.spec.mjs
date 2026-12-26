@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { STRONY, MENU, TELEFON, EMAIL } from './wspolne.mjs';
+import { STRONY, MENU, TELEFON, EMAIL, roznokolorowePrzyciski } from './wspolne.mjs';
 
 const PALETA = ['12,14,136', '0,0,0', '125,132,145', '255,255,255', '10,129,209'];
 
@@ -51,6 +51,19 @@ for (const adres of [...STRONY, 'nie-ma-takiej-strony/']) {
       await page.goto(adres);
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)).toEqual([]);
+    });
+
+    test('przyciski obok siebie mają ten sam kolor', async ({ page }) => {
+      await page.goto(adres);
+      expect(await roznokolorowePrzyciski(page)).toEqual([]);
+    });
+
+    test('dane kontaktowe są tylko w zakładce Kontakt', async ({ page }) => {
+      await page.goto(adres);
+      await expect(page.locator('header, footer').locator('a[href^="tel:"], a[href^="mailto:"]')).toHaveCount(0);
+      const tresc = await page.locator('body').innerText();
+      if (adres === 'kontakt/') expect(tresc).toContain('605 885 921');
+      else expect(tresc).not.toMatch(/605 885 921|@op\.pl/);
     });
 
     test('nie przewija się w poziomie', async ({ page }) => {

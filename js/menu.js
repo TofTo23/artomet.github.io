@@ -7,6 +7,9 @@ function ustaw(otwarte) {
 }
 
 przycisk.addEventListener('click', () => ustaw(!menu.classList.contains('otwarte')));
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.naglowek')) ustaw(false);
+});
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || !menu.classList.contains('otwarte')) return;
   ustaw(false);

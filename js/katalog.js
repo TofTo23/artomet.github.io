@@ -11,6 +11,8 @@
   const wyczysc = katalog.querySelector('.wyczysc');
   const brak = katalog.querySelector('.brak');
   const okno = document.querySelector('dialog');
+  const przyciskFiltrow = katalog.querySelector('.filtry-przycisk');
+  const listy = katalog.querySelector('.listy-wyboru');
 
   const odmiana = new Intl.PluralRules('pl');
   const slowa = { one: 'pozycja', few: 'pozycje', many: 'pozycji', other: 'pozycji' };
@@ -51,15 +53,28 @@
       el('h2', { id: 'okno-tytul' }, bezSierot(p.tytul)),
       el('p', { class: 'cena' }, cena(p)),
       el('p', { class: 'opis' }, bezSierot(p.opis)),
-      el('ul', { class: 'lista' }, ...p.punkty.map((t) => el('li', {}, t))),
-      el('div', { class: 'okno-kontakt' },
-        el('p', {}, 'Zadzwoń lub napisz, aby zamówić albo zapytać o szczegóły.'),
-        el('div', { class: 'przyciski' },
-          el('a', { class: 'przycisk', href: `tel:${kontakt.telefon.replaceAll(' ', '')}` }, kontakt.telefon),
-          el('a', { class: 'przycisk jasny', href: `mailto:${kontakt.email}?subject=${encodeURIComponent(`Zapytanie: ${p.tytul}`)}` }, kontakt.email)))));
+      el('ul', { class: 'lista' }, ...p.punkty.map((t) => el('li', {}, t)))));
+    okno.querySelector('.przyciski').replaceChildren(
+      el('a', { class: 'przycisk', href: `tel:${kontakt.telefon.replaceAll(' ', '')}` }, kontakt.telefon),
+      el('a', { class: 'przycisk', href: `mailto:${kontakt.email}?subject=${encodeURIComponent(`Zapytanie: ${p.tytul}`)}` }, kontakt.email));
     okno.showModal();
-    okno.scrollTop = 0;
+    okno.querySelector('.okno').scrollTop = 0;
+    if (!history.state?.okno) history.pushState({ okno: true }, '');
   }
+
+  // Popup ma własny krok w historii, żeby „Wstecz” w telefonie go zamykało, a nie opuszczało strony.
+  let cofanie = false;
+  okno.addEventListener('close', () => {
+    if (okno.open || cofanie || !history.state?.okno) return;
+    cofanie = true;
+    history.back();
+  });
+  window.addEventListener('popstate', () => {
+    if (!cofanie) { okno.close(); return; }
+    cofanie = false;
+    // W międzyczasie otwarto kolejną pozycję, więc odtwórz jej krok.
+    if (okno.open) history.pushState({ okno: true }, '');
+  });
 
   function odswiez() {
     const { cecha, zakres, kolejnosc } = Object.fromEntries(new FormData(filtry));
@@ -74,6 +89,8 @@
     licznik.textContent = `${wynik.length} ${slowa[odmiana.select(wynik.length)]}`;
     brak.hidden = wynik.length > 0;
     wyczysc.hidden = !(kategoria || cecha || zakres);
+    const wlaczone = [cecha, zakres, kolejnosc].filter(Boolean).length;
+    przyciskFiltrow.textContent = `Filtry i sortowanie${wlaczone ? ` (${wlaczone})` : ''}`;
     for (const w of wybory.children) w.setAttribute('aria-pressed', w.value === kategoria);
   }
 
@@ -82,6 +99,9 @@
     w.addEventListener('click', () => { kategoria = klucz; odswiez(); });
     wybory.append(w);
   }
+  przyciskFiltrow.addEventListener('click', () => {
+    przyciskFiltrow.setAttribute('aria-expanded', listy.classList.toggle('otwarte'));
+  });
   filtry.addEventListener('change', odswiez);
   filtry.addEventListener('submit', (e) => e.preventDefault());
   wyczysc.addEventListener('click', () => {

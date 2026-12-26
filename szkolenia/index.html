@@ -19,7 +19,7 @@
   <header class="naglowek">
     <div class="ramka">
       <a class="logo" href="../"><img src="../logo_name.svg" alt="Artomet, strona główna" width="1195" height="795"></a>
-      <button type="button" class="przycisk jasny menu-przycisk" aria-expanded="false" aria-controls="menu">Menu</button>
+      <button type="button" class="przycisk menu-przycisk" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" aria-label="Menu główne">
         <a href="../o-firmie/">O firmie</a>
         <a href="../oferta/">Oferta</a>
@@ -28,7 +28,6 @@
         <a href="../wspolpraca/">Współpraca</a>
         <a href="../kontakt/">Kontakt</a>
       </nav>
-      <a class="przycisk" href="tel:+48605885921"><span class="waski">Zadzwoń</span><span class="szeroki">+48 605 885 921</span></a>
     </div>
   </header>
 
@@ -45,7 +44,8 @@
           <legend>Kategoria</legend>
           <div class="wybory"></div>
         </fieldset>
-        <div class="listy-wyboru">
+        <button type="button" class="wybor filtry-przycisk" aria-expanded="false" aria-controls="listy-wyboru">Filtry i&nbsp;sortowanie</button>
+        <div class="listy-wyboru" id="listy-wyboru">
           <div class="pole">
             <label for="cecha">Forma</label>
             <select id="cecha" name="cecha">
@@ -79,26 +79,24 @@
         <button type="button" class="wybor wyczysc" hidden>Wyczyść filtry</button>
       </div>
       <div class="siatka"></div>
-      <p class="brak" hidden>Brak pozycji dla wybranych filtrów. Zmień filtry albo zadzwoń, a&nbsp;sprawdzimy, co możemy zaproponować.</p>
-      <noscript><p>Lista wymaga włączonej obsługi JavaScript. Zapytaj o&nbsp;ofertę telefonicznie: <a href="tel:+48605885921">+48 605 885 921</a>.</p></noscript>
+      <p class="brak" hidden>Brak pozycji dla wybranych filtrów. Zmień filtry albo skontaktuj się z&nbsp;nami, a&nbsp;sprawdzimy, co możemy zaproponować.</p>
+      <noscript><p>Lista wymaga włączonej obsługi JavaScript. Możesz też <a href="../kontakt/">zapytać nas o&nbsp;ofertę</a>.</p></noscript>
     </div>
 
     <dialog aria-labelledby="okno-tytul">
       <div class="okno-pasek"><button type="button" class="wybor zamknij">Zamknij</button></div>
-      <div class="okno"></div>
+      <div class="okno" tabindex="0"></div>
+      <div class="okno-kontakt">
+        <p>Zadzwoń lub napisz, aby zamówić albo zapytać o&nbsp;szczegóły.</p>
+        <div class="przyciski"></div>
+      </div>
     </dialog>
   </main>
 
   <footer class="stopka">
     <div class="ramka">
-      <div>
-        <strong>Artomet</strong>
-        <p>Serwis urządzeń medycznych i AED na Pomorzu</p>
-      </div>
-      <div class="linki">
-        <a href="tel:+48605885921">+48 605 885 921</a>
-        <a href="mailto:artomet.slupsk@op.pl">artomet.slupsk@op.pl</a>
-      </div>
+      <strong>Artomet</strong>
+      <p>Serwis urządzeń medycznych i AED na Pomorzu</p>
     </div>
   </footer>
 </body>

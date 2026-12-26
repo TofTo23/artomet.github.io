@@ -19,6 +19,7 @@ html {
   background: var(--biel);
   color: var(--czern);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-padding-top: calc(var(--naglowek) + 1rem);
 }
 
@@ -46,7 +47,8 @@ button { cursor: pointer; }
 .skok { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: 0.75rem 1rem; background: var(--biel); }
 .skok:focus { top: 0.5rem; }
 
-/* Przyciski i linki. Podświetlenie po najechaniu mają tylko elementy klikalne. */
+/* Przyciski i linki. Podświetlenie po najechaniu mają tylko elementy klikalne.
+   Przyciski stojące obok siebie zawsze mają ten sam kolor. */
 .przycisk {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3rem; padding: 0.5rem 1.375rem;
@@ -55,16 +57,22 @@ button { cursor: pointer; }
   font-size: 1.1875rem; font-weight: 700; line-height: 1.25; text-align: center; text-decoration: none;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.przycisk.jasny { background: var(--biel); color: var(--granat); }
 .przyciski { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .wybor {
   min-height: 2.75rem; padding: 0.375rem 1rem;
-  border: 2px solid var(--szary); border-radius: 6px;
+  border: 2px solid var(--granat); border-radius: 6px;
   background: var(--biel); color: var(--granat); font-weight: 600;
   transition: border-color 0.15s;
 }
-.wybor[aria-pressed="true"] { border-color: var(--granat); background: var(--granat); color: var(--biel); }
+.wybor[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--granat);
+  text-decoration: underline 3px var(--blekit); text-underline-offset: 0.25em;
+}
+
+/* Na ekranie dotykowym nie ma najechania, więc przycisk reaguje na dotknięcie. */
+.przycisk:active { border-color: var(--blekit); background: var(--blekit); color: var(--biel); }
+.wybor:active { border-color: var(--blekit); }
 
 @media (hover: hover) {
   .przycisk:hover { border-color: var(--blekit); background: var(--blekit); color: var(--biel); }
@@ -74,25 +82,25 @@ button { cursor: pointer; }
 
 /* Nagłówek */
 .naglowek { position: sticky; top: 0; z-index: 10; background: var(--biel); border-bottom: 1px solid var(--szary); }
-.naglowek .ramka { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.5rem; }
+.naglowek .ramka { display: flex; align-items: center; }
 .logo { display: flex; align-items: center; height: var(--naglowek); margin-right: auto; }
 .logo img { width: 5.25rem; }
-.naglowek .przycisk { order: 1; min-height: 2.75rem; padding: 0.25rem 0.75rem; }
-.naglowek .menu-przycisk { order: 2; }
-.szeroki { display: none; }
-#menu { order: 3; width: 100%; max-height: calc(100dvh - var(--naglowek)); padding-bottom: 1rem; overflow-y: auto; }
-#menu a { display: flex; align-items: center; min-height: 3rem; font-weight: 600; text-decoration: none; border-top: 1px solid var(--szary); }
+#menu {
+  position: absolute; top: 100%; left: 0; right: 0;
+  max-height: calc(100vh - var(--naglowek)); max-height: calc(100dvh - var(--naglowek)); overflow-y: auto;
+  padding: 0 var(--margines) 1rem; border-bottom: 1px solid var(--szary); background: var(--biel);
+}
+#menu a { display: flex; align-items: center; min-height: 3rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--szary); }
+#menu a:last-child { border: 0; }
 #menu a[aria-current] { text-decoration: underline; text-decoration-color: var(--blekit); text-decoration-thickness: 3px; }
 .js #menu:not(.otwarte) { display: none; }
 html:not(.js) .menu-przycisk { display: none; }
 
 @media (min-width: 64rem) {
   :root { --naglowek: 5.5rem; }
-  .naglowek .ramka { gap: 2rem; }
   .logo img { width: 6.75rem; }
-  .menu-przycisk, .waski { display: none; }
-  .szeroki { display: inline; }
-  #menu, .js #menu:not(.otwarte) { order: 0; display: flex; gap: clamp(1rem, 2vw, 2rem); width: auto; padding: 0; overflow: visible; }
+  .menu-przycisk { display: none; }
+  #menu, .js #menu:not(.otwarte) { position: static; display: flex; gap: clamp(1.25rem, 2.5vw, 2.5rem); padding: 0; border: 0; overflow: visible; }
   #menu a { min-height: 2.75rem; border: 0; }
 }
 
@@ -103,8 +111,8 @@ html:not(.js) .menu-przycisk { display: none; }
 .pas p { margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
 .pas :focus-visible { outline-color: var(--biel); }
 .pas .przyciski { margin-top: 2rem; }
-.pas .przycisk { border-color: var(--biel); }
-.pas .przycisk:not(.jasny) { background: var(--granat); }
+.pas .przycisk { border-color: var(--biel); background: var(--biel); color: var(--granat); }
+.pas .przycisk:active { background: var(--blekit); color: var(--biel); }
 @media (hover: hover) {
   .pas .przycisk:hover { background: var(--blekit); color: var(--biel); }
 }
@@ -137,8 +145,12 @@ html:not(.js) .menu-przycisk { display: none; }
 ul.lista { list-style: square; }
 ol.lista > li::marker { color: var(--granat); font-size: 1.25rem; font-weight: 700; }
 .lista p { margin-top: 0.25rem; }
+/* Większe pole dotyku bez zmiany odstępów w tekście. */
+.lista h3 a { display: inline-block; padding-block: 0.625rem; margin-block: -0.625rem; }
+.odnosnik { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; }
 
 /* Sklep i szkolenia */
+.filtry-przycisk { display: none; }
 .katalog { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
 .filtry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
 .filtry fieldset { min-width: 0; padding: 0; border: 0; }
@@ -171,13 +183,16 @@ ol.lista > li::marker { color: var(--granat); font-size: 1.25rem; font-weight: 7
 
 /* Popup */
 dialog {
+  flex-direction: column;
   width: min(60rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 1.5rem);
   margin: auto; padding: 0; border: 0; border-radius: 6px;
-  background: var(--biel); color: var(--czern); overflow: auto; overscroll-behavior: contain;
+  background: var(--biel); color: var(--czern); overflow: hidden;
 }
+dialog[open] { display: flex; }
 dialog::backdrop { background: var(--czern); opacity: 0.7; }
-.okno-pasek { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 0.75rem; background: var(--biel); }
-.okno { display: grid; gap: 1.5rem; padding: 0 1.25rem 1.5rem; }
+.okno-pasek { display: flex; justify-content: flex-end; padding: 0.75rem; }
+.okno { display: grid; align-content: start; gap: 1.25rem; min-height: 0; padding: 0.25rem 2rem 1.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.okno:focus-visible { outline-offset: -3px; }
 .okno img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--szary); border-radius: 6px; }
 .okno .meta { margin: 0 0 0.375rem; }
 .okno .cena { margin-top: 0.5rem; }
@@ -185,10 +200,10 @@ dialog::backdrop { background: var(--czern); opacity: 0.7; }
 .okno ul { margin-top: 1rem; }
 .okno .lista > li + li { margin-top: 0.375rem; }
 .autor { margin-top: 0.5rem; font-size: 0.875rem; }
-.okno-kontakt { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--szary); }
-.okno-kontakt .przyciski { margin-top: 0.75rem; }
-@media (min-width: 48rem) {
-  .okno { grid-template-columns: 5fr 6fr; gap: 2rem; padding: 0 2rem 2rem; }
+.okno-kontakt { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1rem 2rem; border-top: 1px solid var(--szary); }
+.okno-kontakt .przyciski { flex-shrink: 0; }
+@media (min-width: 36rem) {
+  .okno { grid-template-columns: 5fr 6fr; gap: 2rem; }
 }
 
 /* Kontakt */
@@ -201,11 +216,42 @@ dialog::backdrop { background: var(--czern); opacity: 0.7; }
 
 /* Stopka */
 .stopka { background: var(--czern); color: var(--biel); }
-.stopka .ramka { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 3rem; padding-block: 2rem; }
+.stopka .ramka { padding-block: 2rem; }
 .stopka strong { font-size: 1.25rem; }
-.stopka a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--biel); }
-.stopka .linki { display: flex; flex-wrap: wrap; gap: 0 2rem; }
-.stopka :focus-visible { outline-color: var(--biel); }
+
+/* Telefon */
+@media (max-width: 47.99rem) {
+  h1 { font-size: 2rem; }
+  .pas .ramka { padding-block: 1.5rem 1.75rem; }
+  .pas p { margin-top: 0.75rem; font-size: 1.125rem; }
+  .pas .przyciski { margin-top: 1.5rem; }
+
+  .katalog { padding-top: 1rem; }
+  .filtry { gap: 0.75rem; }
+  .filtry-przycisk { display: block; width: 100%; }
+  .listy-wyboru:not(.otwarte) { display: none; }
+  .listy-wyboru .pole:last-child { grid-column: 1 / -1; }
+  .wyniki { min-height: 2.75rem; margin-block: 0.5rem; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 29.99rem) {
+  .przyciski .przycisk, .tresc > .przycisk, .formularz .przycisk, .pozycja .przycisk { width: 100%; }
+}
+
+/* Popup na cały ekran: wąski telefon albo telefon trzymany poziomo */
+@media (max-width: 47.99rem), (max-height: 30rem) {
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog { width: 100%; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .okno-pasek { padding: 0.375rem var(--margines); }
+  .okno { flex: 1; padding: 0.25rem var(--margines) 1rem; }
+  .okno-kontakt { padding: 0.5rem var(--margines); }
+  .okno-kontakt p { display: none; }
+  .okno-kontakt .przyciski { flex: 1; gap: 0.5rem; }
+  .okno-kontakt .przycisk { flex: 1 1 auto; width: auto; padding: 0.25rem 0.5rem; font-size: 0.9375rem; }
+}
+/* W poziomie nagłówek nie zabiera miejsca podczas przewijania. */
+@media (max-height: 30rem) {
+  .naglowek { position: relative; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
