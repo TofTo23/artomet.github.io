@@ -2,7 +2,7 @@
 //
 // kategoria   klucz z listy "kategorie" poniżej (nową kategorię dopisz tam)
 // cecha       w sklepie stan, w szkoleniach forma; musi być taka sama jak opcja filtra na stronie
-// cena        sama liczba, w złotych
+// cena        sama liczba, w złotych, albo tekst w cudzysłowie, np. 'test' (wtedy filtr ceny pozycji nie ukrywa)
 // zdjecie     plik z folderu img, najlepiej 800 x 600 px
 // autor       podpis zdjęcia; pomiń przy własnych zdjęciach
 //
@@ -21,7 +21,7 @@ window.ARTOMET = {
       tytul: 'TEST Unit stomatologiczny z fotelem',
       kategoria: 'stomatologia',
       cecha: 'Używany, po przeglądzie',
-      cena: 24900,
+      cena: 'test',
       zdjecie: 'unit.jpg',
       alt: 'Fotel stomatologiczny z lampą i konsoletą w jasnym gabinecie',
       skrot: 'Fotel pacjenta, lampa zabiegowa i konsoleta lekarza w komplecie.',
@@ -33,7 +33,7 @@ window.ARTOMET = {
       tytul: 'TEST Zestaw do elektroterapii pleców',
       kategoria: 'fizjoterapia',
       cecha: 'Nowy',
-      cena: 8900,
+      cena: 'test',
       zdjecie: 'elektro.jpg',
       alt: 'Mata z elektrodami do elektroterapii, poduszka i sterownik',
       skrot: 'Mata z elektrodami, sterownik i poduszka pod głowę.',
@@ -45,7 +45,7 @@ window.ARTOMET = {
       tytul: 'TEST Defibrylator AED z szafką ścienną',
       kategoria: 'ratownictwo',
       cecha: 'Nowy',
-      cena: 5490,
+      cena: 'test',
       zdjecie: 'aed.jpg',
       alt: 'Defibrylator AED w pomarańczowej szafce zawieszonej na ścianie',
       skrot: 'Automatyczny defibrylator w widocznej szafce z okienkiem.',
@@ -60,7 +60,7 @@ window.ARTOMET = {
       tytul: 'TEST Pierwsza pomoc i obsługa AED',
       kategoria: 'ratownictwo',
       cecha: 'U klienta',
-      cena: 290,
+      cena: 'test',
       jednostka: 'osoba',
       zdjecie: 'fantomy.jpg',
       alt: 'Fantomy do nauki resuscytacji w torbie szkoleniowej',
@@ -73,7 +73,7 @@ window.ARTOMET = {
       tytul: 'TEST Sterylizacja narzędzi w gabinecie',
       kategoria: 'stomatologia',
       cecha: 'U klienta',
-      cena: 450,
+      cena: 'test',
       jednostka: 'osoba',
       zdjecie: 'narzedzia.jpg',
       alt: 'Narzędzia stomatologiczne ułożone w metalowej kasecie',
@@ -86,7 +86,7 @@ window.ARTOMET = {
       tytul: 'TEST Bezpieczna praca z aparatem do elektroterapii',
       kategoria: 'fizjoterapia',
       cecha: 'Online',
-      cena: 390,
+      cena: 'test',
       jednostka: 'osoba',
       zdjecie: 'kolano.jpg',
       alt: 'Elektrody do elektroterapii założone na kolano pacjenta',

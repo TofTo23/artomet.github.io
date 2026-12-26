@@ -17,7 +17,7 @@
   const odmiana = new Intl.PluralRules('pl');
   const slowa = { one: 'pozycja', few: 'pozycje', many: 'pozycji', other: 'pozycji' };
   const kwota = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0, useGrouping: 'always' });
-  const cena = (p) => kwota.format(p.cena) + (p.jednostka ? ` / ${p.jednostka}` : '');
+  const cena = (p) => typeof p.cena === 'string' ? p.cena : kwota.format(p.cena) + (p.jednostka ? ` / ${p.jednostka}` : '');
 
   // Twarda spacja po jednoliterowych słowach, żeby nie zostawały na końcu wiersza.
   const bezSierot = (t) => t.replace(/(^|\s)([aiouwz]) /gi, '$1$2\u00a0');
@@ -82,7 +82,7 @@
     const wynik = pozycje.filter((p) =>
       (!kategoria || p.kategoria === kategoria) &&
       (!cecha || p.cecha === cecha) &&
-      (!zakres || (p.cena >= od && (!doo || p.cena < doo))));
+      (!zakres || typeof p.cena === 'string' || (p.cena >= od && (!doo || p.cena < doo))));
     if (kolejnosc) wynik.sort((a, b) => (kolejnosc === 'rosnaco' ? a.cena - b.cena : b.cena - a.cena));
 
     siatka.replaceChildren(...wynik.map(karta));
