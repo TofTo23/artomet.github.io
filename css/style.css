@@ -147,7 +147,6 @@ ol.lista > li::marker { color: var(--granat); font-size: 1.25rem; font-weight: 7
 .lista p { margin-top: 0.25rem; }
 /* Większe pole dotyku bez zmiany odstępów w tekście. */
 .lista h3 a { display: inline-block; padding-block: 0.625rem; margin-block: -0.625rem; }
-.odnosnik { display: flex; align-items: center; width: fit-content; min-height: 2.75rem; }
 
 /* Sklep i szkolenia */
 .filtry-przycisk { display: none; }
@@ -216,8 +215,11 @@ dialog::backdrop { background: var(--czern); opacity: 0.7; }
 
 /* Stopka */
 .stopka { background: var(--czern); color: var(--biel); }
-.stopka .ramka { padding-block: 2rem; }
+.stopka .ramka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 3rem; padding-block: 2rem; }
 .stopka strong { font-size: 1.25rem; }
+.stopka address { display: flex; flex-wrap: wrap; column-gap: 2rem; font-style: normal; }
+.stopka a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--biel); }
+.stopka :focus-visible { outline-color: var(--biel); }
 
 /* Telefon */
 @media (max-width: 47.99rem) {
@@ -248,6 +250,15 @@ dialog::backdrop { background: var(--czern); opacity: 0.7; }
   .okno-kontakt .przyciski { flex: 1; gap: 0.5rem; }
   .okno-kontakt .przycisk { flex: 1 1 auto; width: auto; padding: 0.25rem 0.5rem; font-size: 0.9375rem; }
 }
+
+/* Okno dla specjalistów: zawsze na środku, także na telefonie */
+dialog.bramka {
+  gap: 1rem; width: min(34rem, calc(100% - 2rem)); height: fit-content; max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 4vw, 2rem); border-radius: 6px; overflow-y: auto;
+}
+.bramka::backdrop { opacity: 0.85; }
+.bramka .przyciski { margin-top: 0.5rem; }
+
 /* W poziomie nagłówek nie zabiera miejsca podczas przewijania. */
 @media (max-height: 30rem) {
   .naglowek { position: relative; }

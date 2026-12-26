@@ -58,12 +58,12 @@ for (const adres of [...STRONY, 'nie-ma-takiej-strony/']) {
       expect(await roznokolorowePrzyciski(page)).toEqual([]);
     });
 
-    test('dane kontaktowe są tylko w zakładce Kontakt', async ({ page }) => {
+    test('stopka podaje telefon i e-mail, a nagłówek nie', async ({ page }) => {
       await page.goto(adres);
-      await expect(page.locator('header, footer').locator('a[href^="tel:"], a[href^="mailto:"]')).toHaveCount(0);
-      const tresc = await page.locator('body').innerText();
-      if (adres === 'kontakt/') expect(tresc).toContain('605 885 921');
-      else expect(tresc).not.toMatch(/605 885 921|@op\.pl/);
+      const stopka = page.locator('footer');
+      await expect(stopka.locator(`a[href="${TELEFON}"]`)).toHaveText('+48 605 885 921');
+      await expect(stopka.locator(`a[href="mailto:${EMAIL}"]`)).toHaveText(EMAIL);
+      await expect(page.locator('header').locator('a[href^="tel:"], a[href^="mailto:"]')).toHaveCount(0);
     });
 
     test('nie przewija się w poziomie', async ({ page }) => {
@@ -197,4 +197,10 @@ test('formularz wskazuje brakujące pola, a wypełniony przygotowuje wiadomość
   expect(url.protocol + url.pathname).toBe(`mailto:${EMAIL}`);
   expect(url.searchParams.get('body')).toContain('Proszę o przegląd autoklawu & AED');
   expect(url.searchParams.get('body')).toContain('anna@example.com');
+});
+
+test('strona główna nie ma sekcji „Porozmawiajmy o Twoim urządzeniu”', async ({ page }) => {
+  await page.goto('');
+  await expect(page.getByText('Porozmawiajmy')).toHaveCount(0);
+  await expect(page.getByText('Podaj model urządzenia')).toHaveCount(0);
 });
