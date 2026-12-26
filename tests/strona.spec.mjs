@@ -114,7 +114,7 @@ test('każda zakładka prowadzi do swojej strony i jest oznaczona jako bieżąca
     await page.goto('');
     if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
     await page.locator('#menu').getByRole('link', { name: nazwa, exact: true }).click();
-    await expect(page.locator('h1')).not.toHaveText(/Serwis urządzeń medycznych i AED/);
+    await expect(page.locator('h1')).not.toHaveText(/Serwis urządzeń medycznych/);
     await expect(page.locator('#menu a[aria-current="page"]')).toHaveText([nazwa]);
   }
 });
