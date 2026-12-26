@@ -68,7 +68,6 @@ button { cursor: pointer; }
 }
 .wybor[aria-pressed="true"] {
   box-shadow: inset 0 0 0 2px var(--granat);
-  text-decoration: underline 3px var(--blekit); text-underline-offset: 0.25em;
 }
 
 /* Na ekranie dotykowym nie ma najechania, więc przycisk reaguje na dotknięcie. */
