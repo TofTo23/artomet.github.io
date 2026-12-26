@@ -199,8 +199,9 @@ test('formularz wskazuje brakujące pola, a wypełniony przygotowuje wiadomość
   expect(url.searchParams.get('body')).toContain('anna@example.com');
 });
 
-test('kontakt zawiera tylko telefon, e-mail i formularz', async ({ page }) => {
+test('kontakt zawiera tylko dane firmy i formularz', async ({ page }) => {
   await page.goto('kontakt/');
+  await expect(page.locator('main address')).toContainText('NIP: 8411285310');
   await expect(page.locator('main h2')).toHaveCount(0);
   await expect(page.locator('main p:visible')).toHaveCount(0);
   await expect(page.locator('main a')).toHaveCount(2);
